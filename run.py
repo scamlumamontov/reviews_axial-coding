@@ -148,14 +148,11 @@ bge = SentenceTransformer(PATH_BGE).to(DEVICE)
 path_km = 'kmeans_10.joblib'
 km = joblib.load(path_km)
 
-path_logpca = 'logreg_pca_pipe.joblib'
 path_cb = "catboost_model.cbm"
 
 
 model_cb = CatBoostClassifier()
 model_cb.load_model(path_cb)
-
-#model_cb = joblib.load(path_logpca)
 
 def to_sentences(text):
     parts = re.split(r"(?<=[.!?])\s+", text.strip())
